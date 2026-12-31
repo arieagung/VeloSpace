@@ -60,7 +60,7 @@ jobs:
           dotnet-version: "9.0.x"
 
       - name: Download native FFI DLL
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: velospace-ffi-x64
           path: target/x86_64-pc-windows-msvc/release
