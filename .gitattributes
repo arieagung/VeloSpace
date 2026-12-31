@@ -1,0 +1,42 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Rust, TOML, Markdown, YAML, JSON -> LF
+*.rs text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.editorconfig text eol=lf
+LICENSE text eol=lf
+
+# Windows / .NET / WinUI / WiX / PowerShell -> CRLF
+*.cs text eol=crlf
+*.xaml text eol=crlf
+*.csproj text eol=crlf
+*.sln text eol=crlf
+*.xml text eol=crlf
+*.wxs text eol=crlf
+*.manifest text eol=crlf
+*.ps1 text eol=crlf
+
+# Generated files (GitHub Linguist)
+gui/VeloSpace.App/Interop/NativeMethods.g.cs linguist-generated=true
+
+# Binary files
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.svg text eol=lf
+*.msix binary
+*.msi binary
+*.wixpdb binary
+*.pdb binary
+*.dll binary
+*.exe binary
+*.vsp binary
