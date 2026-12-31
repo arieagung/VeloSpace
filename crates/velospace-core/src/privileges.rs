@@ -216,6 +216,18 @@ pub fn vs_security_enable_privileges() -> Result<PrivilegeStatus, VspError> {
     enable_scan_privileges()
 }
 
+/// Returns `true` when the current process token is elevated (Administrator).
+#[must_use]
+pub fn is_process_elevated() -> bool {
+    let mut token = HANDLE::default();
+    // SAFETY: `GetCurrentProcess()` is a valid pseudo-handle and `token` is closed by `TokenHandleGuard`.
+    if unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut token) }.is_err() {
+        return false;
+    }
+    let _guard = TokenHandleGuard(token);
+    is_token_elevated(token)
+}
+
 /// Returns `true` when the current process is elevated and has `SeBackupPrivilege` enabled.
 #[must_use]
 pub fn is_elevated_with_backup_privilege() -> bool {

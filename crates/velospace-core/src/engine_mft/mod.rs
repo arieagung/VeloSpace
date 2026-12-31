@@ -1329,7 +1329,7 @@ mod tests {
             mock_elapsed
         );
 
-        if !crate::privileges::is_elevated_with_backup_privilege() {
+        if !crate::privileges::is_process_elevated() {
             let t_real = Instant::now();
             let real_res = Win32RawVolumeOpener.open_volume_for_mft(r"C:\", false);
             let real_elapsed = t_real.elapsed();

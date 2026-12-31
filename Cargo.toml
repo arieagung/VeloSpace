@@ -14,7 +14,6 @@ license = "MIT"
 authors = ["VeloSpace Contributors"]
 repository = "https://github.com/arieagung/VeloSpace"
 homepage = "https://github.com/arieagung/VeloSpace"
-readme = "README.md"
 keywords = ["windows", "disk-space", "analyzer", "treemap", "winui"]
 categories = ["command-line-utilities", "filesystem", "gui"]
 
