@@ -9,7 +9,7 @@ authors.workspace = true
 velospace-core = { path = "../velospace-core" }
 windows.workspace = true
 windows-core = "0.61"
-windows-numerics = "0.2"
+windows-numerics = "0.101"
 parking_lot.workspace = true
 
 [[bench]]
