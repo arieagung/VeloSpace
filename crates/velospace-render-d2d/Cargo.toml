@@ -1,0 +1,17 @@
+[package]
+name = "velospace-render-d2d"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+velospace-core = { path = "../velospace-core" }
+windows.workspace = true
+windows-core = "0.61"
+windows-numerics = "0.2"
+parking_lot.workspace = true
+
+[[bench]]
+name = "treemap_kpi_bench"
+harness = false
