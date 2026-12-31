@@ -54,11 +54,11 @@ flowchart TB
     end
 
     subgraph FFI["Zero-Copy C-ABI Bridge (velospace-ffi + csbindgen)"]
-        ABI["extern &quot;C&quot; / NativeMethods.g.cs"]
+        ABI["extern 'C' / NativeMethods.g.cs"]
     end
 
     subgraph CORE["Rust Core Engine (velospace-core)"]
-        SES["Session Manager &amp; .vsp Arena"]
+        SES["Session Manager and .vsp Arena"]
         EXC["RCU Exclusion Engine"]
         USN["USN Journal Delta Sync"]
         EA["Engine A: Raw NTFS $MFT + IoRing"]
@@ -80,7 +80,7 @@ flowchart TB
     SES --- EB
     SES --> D2D
     D2D --> SC
-    SHELL -. "IExplorerCommand" .-> UI
+    SHELL -.->|"IExplorerCommand"| UI
 ```
 
 ## Design Targets
