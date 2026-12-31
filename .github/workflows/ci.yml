@@ -39,7 +39,7 @@ jobs:
         run: cargo test --workspace --target x86_64-pc-windows-msvc
 
       - name: Upload native FFI DLL
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: velospace-ffi-x64
           path: target/x86_64-pc-windows-msvc/release/velospace_ffi.dll
