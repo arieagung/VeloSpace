@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build Rust workspace (release)
+        run: cargo build --release --workspace --target x86_64-pc-windows-msvc
+
+      - name: Run Rust workspace tests
+        run: cargo test --workspace --target x86_64-pc-windows-msvc
+
+      - name: Upload native FFI DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: velospace-ffi-x64
+          path: target/x86_64-pc-windows-msvc/release/velospace_ffi.dll
+          if-no-files-found: error
+          retention-days: 1
+
+  winui:
+    name: WinUI 3 App (x64)
+    needs: rust
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Download native FFI DLL
+        uses: actions/download-artifact@v4
+        with:
+          name: velospace-ffi-x64
+          path: target/x86_64-pc-windows-msvc/release
+
+      - name: Restore NuGet packages
+        run: dotnet restore gui/VeloSpace.App/VeloSpace.App.csproj -r win-x64
+
+      - name: Build WinUI 3 app (Release x64)
+        run: dotnet build gui/VeloSpace.App/VeloSpace.App.csproj -c Release -p:Platform=x64 -r win-x64 --no-restore
