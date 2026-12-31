@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <RootNamespace>VeloSpace.App</RootNamespace>
+    <AssemblyName>velospace</AssemblyName>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' != 'ARM64'">win-x64</RuntimeIdentifier>
+    <Platforms>x64;ARM64</Platforms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWinUI>true</UseWinUI>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\VeloSpace.ico</ApplicationIcon>
+    <PublishTrimmed>false</PublishTrimmed>
+    <EnableMsixTooling>true</EnableMsixTooling>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.250401001" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\VeloSpace.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <_VeloSpaceFfiDllPath Condition="'$(Platform)' == 'ARM64'">..\..\target\aarch64-pc-windows-msvc\release\velospace_ffi.dll</_VeloSpaceFfiDllPath>
+    <_VeloSpaceFfiDllPath Condition="'$(Platform)' != 'ARM64' and Exists('..\..\target\x86_64-pc-windows-msvc\release\velospace_ffi.dll')">..\..\target\x86_64-pc-windows-msvc\release\velospace_ffi.dll</_VeloSpaceFfiDllPath>
+    <_VeloSpaceFfiDllPath Condition="'$(Platform)' != 'ARM64' and !Exists('..\..\target\x86_64-pc-windows-msvc\release\velospace_ffi.dll')">..\..\target\release\velospace_ffi.dll</_VeloSpaceFfiDllPath>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(_VeloSpaceFfiDllPath)')">
+    <None Include="$(_VeloSpaceFfiDllPath)">
+      <Link>velospace_ffi.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="CopyVeloSpaceNativeDllOnPublish" AfterTargets="Publish" Condition="Exists('$(_VeloSpaceFfiDllPath)')">
+    <Copy SourceFiles="$(_VeloSpaceFfiDllPath)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

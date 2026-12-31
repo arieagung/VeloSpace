@@ -1,0 +1,56 @@
+<ContentDialog
+    x:Class="VeloSpace.App.Views.SystemDeleteGuardDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Protected Windows System Component"
+    PrimaryButtonText="Unlock &amp; Delete"
+    CloseButtonText="Cancel"
+    DefaultButton="Close"
+    IsPrimaryButtonEnabled="False">
+
+    <StackPanel Spacing="12" MaxWidth="460">
+        <InfoBar
+            IsOpen="True"
+            IsClosable="False"
+            Severity="Warning"
+            Title="System Stability Warning"
+            Message="Deleting protected Windows OS folders or system files (WinSxS, System Volume Information, pagefile.sys, WindowsApps) can render Windows unbootable." />
+
+        <TextBlock Text="Target Path:" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+        <Border
+            Padding="10,8"
+            CornerRadius="6"
+            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1">
+            <TextBlock
+                x:Name="TargetPathText"
+                IsTextSelectionEnabled="True"
+                TextWrapping="Wrap"
+                FontFamily="Cascadia Mono, Consolas"
+                FontSize="12" />
+        </Border>
+
+        <TextBlock
+            x:Name="ActionSummaryText"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            TextWrapping="Wrap" />
+
+        <CheckBox
+            x:Name="MaintenanceModeCheck"
+            Content="Enable Advanced Maintenance Mode (I understand the risk)"
+            Checked="OnConfirmationInputChanged"
+            Unchecked="OnConfirmationInputChanged" />
+
+        <StackPanel Spacing="4">
+            <TextBlock
+                Text="Type DELETE SYSTEM to unlock:"
+                FontSize="12"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBox
+                x:Name="ConfirmPhraseBox"
+                PlaceholderText="DELETE SYSTEM"
+                TextChanged="OnConfirmationInputChanged" />
+        </StackPanel>
+    </StackPanel>
+</ContentDialog>

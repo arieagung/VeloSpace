@@ -1,0 +1,235 @@
+<UserControl
+    x:Class="VeloSpace.App.Controls.VirtualTreeGrid"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="True"
+    UseSystemFocusVisuals="False">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Native Win11 Data Table Column Header -->
+        <Grid
+            Grid.Row="0"
+            Height="30"
+            Padding="6,0,14,0"
+            Background="{ThemeResource LayerFillColorAltBrush}"
+            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+            BorderThickness="0,0,0,1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="230" />
+                <ColumnDefinition Width="96" />
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition Width="112" />
+                <ColumnDefinition Width="76" />
+                <ColumnDefinition Width="74" />
+                <ColumnDefinition Width="120" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Col 0: Name -->
+            <Button
+                Grid.Column="0"
+                Style="{StaticResource ToolbarSubtleButtonStyle}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Left"
+                Height="26"
+                Padding="8,0"
+                CornerRadius="3"
+                Tag="2"
+                Click="OnHeaderClick">
+                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                    <TextBlock
+                        Text="Name"
+                        FontSize="11.5"
+                        FontWeight="SemiBold"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <FontIcon
+                        x:Name="SortIconName"
+                        FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                        Glyph="&#xE70D;"
+                        FontSize="8.5"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        Visibility="Collapsed" />
+                </StackPanel>
+            </Button>
+
+            <!-- Col 1: Allocated (Size on Disk) -->
+            <Grid Grid.Column="1">
+                <Rectangle Width="1" Height="14" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <Button
+                    Style="{StaticResource ToolbarSubtleButtonStyle}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Right"
+                    Height="26"
+                    Padding="6,0"
+                    CornerRadius="3"
+                    Tag="0"
+                    Click="OnHeaderClick">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <FontIcon
+                            x:Name="SortIconAllocated"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            Glyph="&#xE70D;"
+                            FontSize="8.5"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Visibility="Visible" />
+                        <TextBlock
+                            x:Name="HdrAllocatedText"
+                            Text="Allocated"
+                            FontSize="11.5"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Col 2: Logical -->
+            <Grid Grid.Column="2">
+                <Rectangle Width="1" Height="14" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <Button
+                    Style="{StaticResource ToolbarSubtleButtonStyle}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Right"
+                    Height="26"
+                    Padding="6,0"
+                    CornerRadius="3"
+                    Tag="1"
+                    Click="OnHeaderClick">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <FontIcon
+                            x:Name="SortIconLogical"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            Glyph="&#xE70D;"
+                            FontSize="8.5"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Visibility="Collapsed" />
+                        <TextBlock
+                            x:Name="HdrLogicalText"
+                            Text="Logical"
+                            FontSize="11.5"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Col 3: % of Parent -->
+            <Grid Grid.Column="3">
+                <Rectangle Width="1" Height="14" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <TextBlock
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    Margin="0,0,6,0"
+                    Text="% of Parent"
+                    FontWeight="SemiBold"
+                    FontSize="11.5"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Grid>
+
+            <!-- Col 4: Files -->
+            <Grid Grid.Column="4">
+                <Rectangle Width="1" Height="14" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <Button
+                    Style="{StaticResource ToolbarSubtleButtonStyle}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Right"
+                    Height="26"
+                    Padding="6,0"
+                    CornerRadius="3"
+                    Tag="3"
+                    Click="OnHeaderClick">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <FontIcon
+                            x:Name="SortIconFiles"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            Glyph="&#xE70D;"
+                            FontSize="8.5"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Visibility="Collapsed" />
+                        <TextBlock
+                            x:Name="HdrFilesText"
+                            Text="Files"
+                            FontSize="11.5"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Col 5: Folders -->
+            <Grid Grid.Column="5">
+                <Rectangle Width="1" Height="14" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <Button
+                    Style="{StaticResource ToolbarSubtleButtonStyle}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Right"
+                    Height="26"
+                    Padding="6,0"
+                    CornerRadius="3"
+                    Tag="4"
+                    Click="OnHeaderClick">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <FontIcon
+                            x:Name="SortIconFolders"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            Glyph="&#xE70D;"
+                            FontSize="8.5"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Visibility="Collapsed" />
+                        <TextBlock
+                            x:Name="HdrFoldersText"
+                            Text="Folders"
+                            FontSize="11.5"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Col 6: Modified -->
+            <Grid Grid.Column="6">
+                <Rectangle Width="1" Height="14" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <Button
+                    Style="{StaticResource ToolbarSubtleButtonStyle}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Right"
+                    Height="26"
+                    Padding="6,0"
+                    CornerRadius="3"
+                    Tag="5"
+                    Click="OnHeaderClick">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <FontIcon
+                            x:Name="SortIconModified"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            Glyph="&#xE70D;"
+                            FontSize="8.5"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            Visibility="Collapsed" />
+                        <TextBlock
+                            x:Name="HdrModifiedText"
+                            Text="Modified"
+                            FontSize="11.5"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Grid>
+
+        <!-- Virtualized ScrollViewer + Fixed Recycled Row Pool -->
+        <ScrollViewer
+            x:Name="TreeScrollViewer"
+            Grid.Row="1"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalContentAlignment="Top"
+            HorizontalContentAlignment="Left"
+            ViewChanged="OnScrollViewChanged"
+            SizeChanged="OnScrollViewerSizeChanged">
+            <Canvas
+                x:Name="ViewportCanvas"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Height="0" />
+        </ScrollViewer>
+    </Grid>
+</UserControl>

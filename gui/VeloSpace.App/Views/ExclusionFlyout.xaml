@@ -1,0 +1,125 @@
+<UserControl
+    x:Class="VeloSpace.App.Views.ExclusionFlyout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:VeloSpace.App.ViewModels"
+    Width="428">
+
+    <StackPanel Spacing="10" Padding="2">
+        <StackPanel Spacing="2">
+            <TextBlock Text="Exclusion Rules" FontSize="14" FontWeight="SemiBold" />
+            <TextBlock
+                x:Name="ExcludedSummaryText"
+                FontSize="12"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <!-- Add Rule Form (Auto-detected: Path, Folder Name, or Wildcard) -->
+        <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                <TextBox
+                    x:Name="PatternInputBox"
+                    Grid.Column="0"
+                    FontSize="12.5"
+                    PlaceholderText="C:\Folder\Sub, node_modules, or *.tmp"
+                    KeyDown="OnPatternKeyDown" />
+
+                <Button
+                    Grid.Column="1"
+                    Height="32"
+                    Padding="9,0"
+                    ToolTipService.ToolTip="Pick a folder to exclude"
+                    Click="OnBrowseFolderClick">
+                    <FontIcon
+                        FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                        Glyph="&#xE8B7;"
+                        FontSize="13" />
+                </Button>
+
+                <Button
+                    Grid.Column="2"
+                    Content="Add"
+                    Style="{ThemeResource AccentButtonStyle}"
+                    Click="OnAddRuleClick" />
+            </Grid>
+
+            <TextBlock
+                Text="Enter a full path (C:\ABC\DEF), folder name (node_modules), or wildcard (*.tmp)."
+                FontSize="11"
+                TextWrapping="Wrap"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <!-- Active Rules List -->
+        <Border
+            MinHeight="96"
+            MaxHeight="260"
+            CornerRadius="4"
+            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            Background="{ThemeResource LayerFillColorAltBrush}">
+            <Grid>
+                <TextBlock
+                    x:Name="EmptyStateText"
+                    Text="No exclusion rules active. Right-click any folder during scan or add a path/pattern above."
+                    TextWrapping="Wrap"
+                    TextAlignment="Center"
+                    Margin="20,24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    FontSize="12" />
+
+                <ListView
+                    x:Name="RulesListView"
+                    SelectionMode="None"
+                    MaxHeight="256">
+                    <ListView.ItemContainerTransitions>
+                        <TransitionCollection />
+                    </ListView.ItemContainerTransitions>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ExclusionRuleViewItem">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8" Padding="0,3">
+                                <Border
+                                    Grid.Column="0"
+                                    CornerRadius="3"
+                                    Padding="5,1"
+                                    VerticalAlignment="Center"
+                                    Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                                    <TextBlock
+                                        Text="{x:Bind KindLabel}"
+                                        FontSize="10.5"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </Border>
+
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Text="{x:Bind Pattern}"
+                                    ToolTipService.ToolTip="{x:Bind Pattern}"
+                                    VerticalAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    FontFamily="Cascadia Mono, Consolas"
+                                    FontSize="12" />
+
+                                <TextBlock
+                                    Grid.Column="2"
+                                    Text="{x:Bind ExcludedBytesLabel, Mode=OneWay}"
+                                    VerticalAlignment="Center"
+                                    FontSize="11.5"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                                <Button
+                                    Grid.Column="3"
+                                    Content="Remove"
+                                    FontSize="11.5"
+                                    Padding="8,2"
+                                    Click="OnRemoveRuleClick" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>
