@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="VeloSpace"
+    Manufacturer="VeloSpace Contributors"
+    Version="0.1.0.0"
+    UpgradeCode="9F6C4B12-7E8A-4D3B-A219-8C3D5E7F0A41"
+    Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="VeloSpaceIcon.ico" SourceFile="$(var.PublishDir)\Assets\VeloSpace.ico" />
+    <Property Id="ARPPRODUCTICON" Value="VeloSpaceIcon.ico" />
+
+    <Feature Id="MainFeature" Title="VeloSpace Disk Space Analyzer" Level="1">
+      <ComponentGroupRef Id="AppPayloadGroup" />
+      <ComponentRef Id="ShellExtDllComponent" />
+      <ComponentGroupRef Id="SparseMsixGroup" />
+      <ComponentRef Id="StartMenuShortcutComponent" />
+    </Feature>
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="VeloSpace">
+        <Directory Id="SPARSEMSIXFOLDER" Name="SparseMsix">
+          <Directory Id="SPARSEMSIXASSETSFOLDER" Name="Assets" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="VeloSpace" />
+    </StandardDirectory>
+
+    <ComponentGroup Id="AppPayloadGroup" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)\**">
+        <Exclude Files="$(var.PublishDir)\**\*.pdb" />
+        <Exclude Files="$(var.PublishDir)\velospace_shellext.dll" />
+      </Files>
+    </ComponentGroup>
+
+    <Component Id="ShellExtDllComponent" Directory="INSTALLFOLDER">
+      <File Id="VeloSpaceShellExtDll" Source="$(var.ShellExtDll)" KeyPath="yes" />
+    </Component>
+
+    <ComponentGroup Id="SparseMsixGroup">
+      <Component Id="SparseMsixFileComp" Directory="SPARSEMSIXFOLDER">
+        <File Id="SparseMsixFile" Source="$(var.SparseMsixDir)\VeloSpace.Sparse.msix" KeyPath="yes" />
+      </Component>
+      <Component Id="SparseMsixManifestComp" Directory="SPARSEMSIXFOLDER">
+        <File Id="SparseMsixManifest" Source="$(var.SparseMsixDir)\AppxManifest.xml" KeyPath="yes" />
+      </Component>
+      <Component Id="SparseMsixScriptComp" Directory="SPARSEMSIXFOLDER">
+        <File Id="SparseMsixScript" Source="$(var.SparseMsixDir)\Register-SparseMsix.ps1" KeyPath="yes" />
+      </Component>
+      <Component Id="SparseMsixLogo44Comp" Directory="SPARSEMSIXASSETSFOLDER">
+        <File Id="SparseMsixLogo44" Source="$(var.SparseMsixDir)\Assets\Square44x44Logo.png" KeyPath="yes" />
+      </Component>
+      <Component Id="SparseMsixLogo150Comp" Directory="SPARSEMSIXASSETSFOLDER">
+        <File Id="SparseMsixLogo150" Source="$(var.SparseMsixDir)\Assets\Square150x150Logo.png" KeyPath="yes" />
+      </Component>
+      <Component Id="SparseMsixLogoStoreComp" Directory="SPARSEMSIXASSETSFOLDER">
+        <File Id="SparseMsixLogoStore" Source="$(var.SparseMsixDir)\Assets\StoreLogo.png" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcutComponent" Directory="ApplicationProgramsFolder">
+      <Shortcut
+        Id="VeloSpaceStartMenuShortcut"
+        Name="VeloSpace"
+        Description="High-Velocity Windows 11 Disk Space Analyzer"
+        Target="[INSTALLFOLDER]velospace.exe"
+        WorkingDirectory="INSTALLFOLDER"
+        Icon="VeloSpaceIcon.ico" />
+      <RemoveFolder Id="CleanStartMenuFolder" On="uninstall" />
+      <RegistryValue
+        Root="HKCU"
+        Key="Software\VeloSpace"
+        Name="Installed"
+        Type="integer"
+        Value="1"
+        KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>
